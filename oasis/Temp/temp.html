@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="converter-container">
+    <h1>🌡 Temperature Converter</h1>
+
+    <!-- Icons Row -->
+    <div class="icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/1684/1684375.png" alt="Celsius" title="Celsius">
+        <img src="https://cdn-icons-png.flaticon.com/512/1684/1684378.png" alt="Fahrenheit" title="Fahrenheit">
+        <img src="https://cdn-icons-png.flaticon.com/512/2583/2583197.png" alt="Kelvin" title="Kelvin">
+    </div>
+
+    <!-- Input Field -->
+    <input type="number" id="tempInput" placeholder="Enter temperature">
+
+    <!-- Dropdown Menu -->
+    <select id="unitSelect">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+    </select>
+
+    <!-- Convert Button -->
+    <button onclick="convertTemp()">Convert</button>
+
+    <!-- Result Display -->
+    <div class="result" id="result">Result will appear here</div>
+</div>
+
+<script>
+function convertTemp() {
+    const tempInput = document.getElementById("tempInput").value;
+    const unit = document.getElementById("unitSelect").value;
+    const resultDiv = document.getElementById("result");
+
+    if (tempInput === "" || isNaN(tempInput)) {
+        resultDiv.textContent = "Please enter a valid number!";
+        resultDiv.className = "result show normal";
+        return;
+    }
+
+    let temp = parseFloat(tempInput);
+    let converted, unitLabel;
+    let tempInCelsius;
+
+    if (unit === "celsius") {
+        converted = `${(temp * 9/5 + 32).toFixed(2)} °F | ${(temp + 273.15).toFixed(2)} K`;
+        unitLabel = "Converted from Celsius:";
+        tempInCelsius = temp;
+    } else if (unit === "fahrenheit") {
+        converted = `${((temp - 32) * 5/9).toFixed(2)} °C | ${(((temp - 32) * 5/9) + 273.15).toFixed(2)} K`;
+        unitLabel = "Converted from Fahrenheit:";
+        tempInCelsius = ((temp - 32) * 5/9);
+    } else {
+        converted = `${(temp - 273.15).toFixed(2)} °C | ${((temp - 273.15) * 9/5 + 32).toFixed(2)} °F`;
+        unitLabel = "Converted from Kelvin:";
+        tempInCelsius = (temp - 273.15);
+    }
+
+    // Determine heat level for animation
+    let heatClass;
+    if (tempInCelsius > 30) {
+        heatClass = "hot";
+    } else if (tempInCelsius < 10) {
+        heatClass = "cold";
+    } else {
+        heatClass = "normal";
+    }
+
+    resultDiv.innerHTML = `<strong>${unitLabel}</strong><br>${converted}`;
+    resultDiv.className = `result show ${heatClass}`;
+}
+</script>
+
+</body>
+</html>
